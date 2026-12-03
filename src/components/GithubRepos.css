@@ -1,0 +1,221 @@
+.github-profile-link {
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.github-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.repo-card {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--on-card-border);
+  background-color: var(--surface-card);
+  color: var(--on-card);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.repo-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.repo-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.repo-card__name {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.repo-card__name a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--on-card);
+}
+
+.repo-card__name a svg {
+  flex-shrink: 0;
+}
+
+.repo-card__name a:hover {
+  color: var(--on-card-accent);
+}
+
+.repo-card__slug {
+  display: inline-block;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--on-card-muted);
+}
+
+.repo-card__lang {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-soft);
+  color: var(--on-card-accent);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.repo-card__desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--on-card-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.repo-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--on-card-border);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--on-card-muted);
+}
+
+.repo-card__stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.repo-card__stats > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.repo-card__stats svg {
+  color: var(--on-card-accent);
+}
+
+/* Shimmering placeholder cards while repos load */
+.repo-skeleton {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background-color: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skeleton-line {
+  height: 14px;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--secondary-soft) 25%,
+    var(--accent-soft) 50%,
+    var(--secondary-soft) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+.skeleton-title {
+  width: 58%;
+  height: 18px;
+}
+
+.skeleton-desc {
+  width: 92%;
+}
+
+.skeleton-desc.short {
+  width: 68%;
+}
+
+.skeleton-meta {
+  width: 45%;
+  margin-top: 8px;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.github-state-card {
+  padding: 24px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-elevated);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.github-state-card h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+}
+
+.github-state-card p {
+  margin: 0;
+  color: var(--secondary-muted);
+  font-size: 0.925rem;
+}
+
+.github-state-card.is-error {
+  border-color: var(--error);
+}
+
+.github-more-wrap {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .github-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .github-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

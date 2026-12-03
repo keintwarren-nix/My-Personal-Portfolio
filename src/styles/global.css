@@ -1,0 +1,389 @@
+/* Shared base styles across the whole site */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 16px);
+  font-size: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  position: relative;
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--bg);
+  background-image: radial-gradient(
+    ellipse 85% 45% at 60% 0%,
+    rgba(254, 240, 221, 0.055),
+    transparent 70%
+  );
+  color: var(--secondary);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  transition: background-color var(--dur-med) var(--ease-out),
+    color var(--dur-med) var(--ease-out);
+}
+
+/* Subtle print/paper grain texture inspired by editorial posters */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
+  opacity: 0.03;
+  background-image: radial-gradient(var(--secondary) 0.6px, transparent 0.6px);
+  background-size: 4px 4px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+/* Clear outline for keyboard navigation */
+:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Hidden until focused, lets keyboard users jump straight to content */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 1000;
+  padding: 12px 18px;
+  background-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  box-shadow: var(--shadow-md);
+  transition: top var(--dur-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3.8vw, 4.75rem);
+}
+
+.section {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(4rem, 7vh, 7.5rem);
+}
+
+.section > .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Studio spotlight gradient across About, Skills, Projects, GitHub, Education, Certifications & Contact */
+.section + .section {
+  border-top: 1px solid var(--border);
+}
+
+.section + .section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(
+      ellipse 44% 52% at 76% 42%,
+      rgba(247, 167, 36, 0.1) 0%,
+      rgba(247, 167, 36, 0.03) 38%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 52% 62% at 76% 40%,
+      rgba(24, 124, 138, 0.42) 0%,
+      rgba(8, 66, 78, 0.24) 46%,
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 45% 50% at 15% 18%,
+      rgba(24, 120, 134, 0.32) 0%,
+      rgba(6, 56, 68, 0.16) 46%,
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 84% 84% at 50% 46%,
+      rgba(1, 20, 26, 0.08) 32%,
+      rgba(1, 14, 18, 0.72) 96%
+    );
+}
+
+.section + .section:nth-of-type(even)::before {
+  background:
+    radial-gradient(
+      ellipse 44% 52% at 22% 45%,
+      rgba(247, 167, 36, 0.1) 0%,
+      rgba(247, 167, 36, 0.03) 38%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 52% 62% at 24% 42%,
+      rgba(24, 124, 138, 0.42) 0%,
+      rgba(8, 66, 78, 0.24) 46%,
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 45% 50% at 84% 20%,
+      rgba(24, 120, 134, 0.32) 0%,
+      rgba(6, 56, 68, 0.16) 46%,
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 84% 84% at 50% 46%,
+      rgba(1, 20, 26, 0.08) 32%,
+      rgba(1, 14, 18, 0.72) 96%
+    );
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+.section-eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 2px;
+  background-color: var(--accent);
+  border-radius: 2px;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(1.75rem, 3.3vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+
+.section-subtitle {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--secondary-muted);
+  font-size: clamp(0.95rem, 1.15vw, 1.15rem);
+}
+
+/* Shared button styles with nice tap size and press squish */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.65rem 1.45rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid transparent;
+  font-weight: 600;
+  font-size: clamp(0.875rem, 0.98vw, 1.02rem);
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform var(--dur-fast) var(--ease-snappy),
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 6px 20px var(--accent-soft);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 10px 26px var(--accent-glow);
+  transform: translateY(-2px);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+/* Shiny sweep that slides across on hover */
+.light-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.light-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s var(--ease-out);
+  pointer-events: none;
+}
+
+.light-sweep:hover::after,
+.light-sweep:focus-visible::after {
+  transform: translateX(120%);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--secondary);
+  border-color: var(--border-strong);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  transform: translateY(-2px);
+}
+
+.btn-outline:active {
+  transform: scale(0.97);
+}
+
+.btn-ghost {
+  background-color: var(--secondary-soft);
+  color: var(--secondary);
+  border-color: transparent;
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+/* Marks spots where real info still needs to be filled in */
+.todo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px dashed var(--accent);
+  color: var(--accent-ink);
+  background-color: var(--accent-soft);
+}
+
+/* Shared slide-down used by expandable panels */
+@keyframes fadeSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade up when scrolled into view */
+.reveal-fade {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+}
+
+.reveal-fade.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Screen-reader only text */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Keep things still if the user turns on reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal-fade {
+    opacity: 1;
+    transform: none;
+  }
+
+  .light-sweep::after {
+    display: none;
+  }
+}

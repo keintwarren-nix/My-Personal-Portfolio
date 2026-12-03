@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Keint Warren J. Poliquit — IT Student &amp; Developer Portfolio</title>
+    <meta
+      name="description"
+      content="Personal developer portfolio of Keint Warren J. Poliquit — Information Technology student at CIT-U building full-stack web apps, cloud deployments, and interactive learning experiences."
+    />
+    <meta name="theme-color" content="#101F22" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Keint Warren J. Poliquit — Developer Portfolio" />
+    <meta
+      property="og:description"
+      content="Portfolio showcasing CipherQuest, SmartTrav, technical skills, cloud &amp; AI certifications, and live GitHub repositories."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Google Fonts: Playfair Display (Editorial Serif), Inter (Body), JetBrains Mono (Meta) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Apply persisted or system theme before first paint to prevent FOUC -->
+    <script>
+      (function () {
+        try {
+          var key = 'kwp-theme';
+          var saved = localStorage.getItem(key);
+          var prefersLight =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: light)').matches;
+          var theme = saved === 'light' || saved === 'dark' ? saved : prefersLight ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', theme === 'light' ? '#002D37' : '#101F22');
+          }
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,192 @@
+.certs-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.cert-card-wrap {
+  /* Makes spinning more cool */
+  perspective: 1100px;
+}
+
+.cert-card {
+  width: 100%;
+  min-height: 230px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  display: block;
+}
+
+.cert-card:active {
+  transform: scale(0.985);
+}
+
+.cert-card__inner {
+  position: relative;
+  width: 100%;
+  min-height: 230px;
+  transform-style: preserve-3d;
+  transition: transform 0.55s var(--ease-overshoot);
+}
+
+.cert-card.is-flipped .cert-card__inner {
+  transform: rotateY(180deg);
+}
+
+.cert-face {
+  position: absolute;
+  inset: 0;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--on-card-border);
+  background-color: var(--surface-card);
+  color: var(--on-card);
+  box-shadow: var(--shadow-sm);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.cert-card:hover .cert-face {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+.cert-face--back {
+  transform: rotateY(180deg);
+  border-color: var(--accent);
+  background-color: var(--surface-card-inner);
+}
+
+/* Just swap front and back directly if reduced motion is on */
+.cert-card.is-reduced .cert-card__inner {
+  transform: none !important;
+  transition: none;
+}
+
+.cert-card.is-reduced .cert-face--back {
+  transform: none;
+  display: none;
+}
+
+.cert-card.is-reduced.is-flipped .cert-face--front {
+  display: none;
+}
+
+.cert-card.is-reduced.is-flipped .cert-face--back {
+  display: flex;
+}
+
+.cert-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cert-logo-box {
+  width: 48px;
+  height: 48px;
+  padding: 6px;
+  border-radius: 12px;
+  background-color: #FEF0DD;
+  border: 1px solid var(--border-strong);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.cert-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cert-logo-fallback {
+  color: #002D37;
+}
+
+.cert-date {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--on-card-accent);
+}
+
+.cert-front-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cert-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--on-card);
+}
+
+.cert-title--back {
+  font-size: 0.98rem;
+  color: var(--on-card-accent);
+}
+
+.cert-issuer {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--on-card-muted);
+}
+
+.cert-issuer .todo-badge {
+  color: var(--on-card-accent);
+}
+
+.cert-category-pill {
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-soft);
+  color: var(--on-card-accent);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.cert-details-text {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--on-card-muted);
+}
+
+.cert-flip-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--on-card-accent);
+}
+
+@media (min-width: 640px) {
+  .certs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .certs-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

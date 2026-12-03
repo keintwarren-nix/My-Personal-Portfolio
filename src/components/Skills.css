@@ -1,0 +1,205 @@
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.skill-card {
+  padding: 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--on-card-border);
+  background-color: var(--surface-card);
+  color: var(--on-card);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.skill-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.skill-card__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Turns the icon badge into a squishy blob on hover */
+.skill-card__morph-badge {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background-color: var(--accent-soft);
+  color: var(--on-card-accent);
+  border: 1px solid var(--accent);
+  border-radius: 38% 62% 55% 45% / 48% 36% 64% 52%;
+  transition: border-radius 0.45s var(--ease-overshoot),
+    transform 0.35s var(--ease-overshoot);
+}
+
+.skill-card:hover .skill-card__morph-badge {
+  border-radius: 58% 42% 38% 62% / 44% 62% 38% 56%;
+  transform: rotate(6deg) scale(1.06);
+}
+
+.skill-card__title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.skill-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-chip {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--on-card-border);
+  background-color: var(--surface-card-inner);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--on-card);
+  transition: border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.skill-chip:hover {
+  border-color: var(--accent);
+  color: var(--on-card-accent);
+}
+
+/* Expandable core competencies box */
+.competencies-panel {
+  margin-top: 28px;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--on-card-border);
+  background-color: var(--surface-card);
+  color: var(--on-card);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.competencies-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.competencies-toggle {
+  color: var(--on-card);
+  border-color: var(--on-card-border);
+}
+
+.competencies-title {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.competencies-sub {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--on-card-muted);
+}
+
+.competency-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.competency-chip {
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent);
+  color: var(--on-card-accent);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.competencies-details {
+  padding-top: 8px;
+  border-top: 1px solid var(--on-card-border);
+  animation: fadeSlideDown var(--dur-dropdown) var(--ease-out);
+}
+
+.competencies-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding-top: 10px;
+}
+
+.competency-detail-card {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-card-inner);
+  border: 1px solid var(--on-card-border);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.competency-detail-card h4 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--on-card-accent);
+}
+
+.competency-detail-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--on-card-muted);
+}
+
+@media (min-width: 640px) {
+  .skills-grid,
+  .competencies-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .skills-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .competencies-detail-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
