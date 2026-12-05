@@ -47,7 +47,7 @@ npm run preview
 
 ## iv. Live Deployed Website (Required)
 
-- **Live Demo:** `TODO: Paste your deployed Vercel URL here (e.g., https://my-personal-portfolio.vercel.app)`
+- **Live Demo:** `https://keintwarren-personal-portfolio.vercel.app/
 
 ---
 
@@ -55,8 +55,6 @@ npm run preview
 
 > Replace or expand these captures once deployed to Vercel.
 
-- **Hero & Transparent Header:** `TODO: Add deployed Hero screenshot`
-- **About Me & Photo Gallery:** `TODO: Add deployed About Me screenshot`
 - **Timed Card Opening Project Gallery (CipherQuest):** ![CipherQuest Lobby](src/assets/projects/cipherquest-1.png)
 - **SmartTrav Preview:** ![SmartTrav Preview](src/assets/projects/smarttrav-1.png)
 - **PhotoFlex Moodboard Preview:** ![PhotoFlex Preview](src/assets/projects/photoflex-1.png)
