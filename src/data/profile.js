@@ -29,6 +29,14 @@ export const profile = {
       url: 'https://github.com/keintwarren-nix',
       todo: null,
     },
+    facebook: {
+      label: 'Facebook',
+      url: 'https://www.facebook.com/KeintNautilius/',
+    },
+    instagram: {
+      label: 'Instagram',
+      url: 'https://www.instagram.com/keintwarden/',
+    },
     resume: {
       label: 'Resume PDF',
       url: '/Poliquit_Resume.pdf',

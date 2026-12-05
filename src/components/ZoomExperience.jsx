@@ -8,18 +8,34 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
+  Facebook,
   Github,
   GraduationCap,
   Award,
+  Instagram,
   Mail,
   Moon,
+  Music2,
+  Pause,
   Phone,
+  Play,
+  SkipBack,
+  SkipForward,
+  Shuffle,
   Sun,
   X,
 } from 'lucide-react';
+import cultureCodeMakeMeMove from '../../Assets/Music/Culture Code - Make Me Move (feat. Karra) Dance Pop NCS - Copyright Free Music.mp3';
+import janjiHeroesTonight from '../../Assets/Music/Janji - Heroes Tonight (feat. Johnning) Progressive House NCS - Copyright Free Music.mp3';
+import theFatRatFlyAway from '../../Assets/Music/TheFatRat - Fly Away feat. Anjulie.mp3';
+import theFatRatMonody from '../../Assets/Music/TheFatRat - Monody (feat. Laura Brehm).mp3';
+import theFatRatOblivion from '../../Assets/Music/TheFatRat - Oblivion (feat. Lola Blanc).mp3';
+import unknownBrainWhyDoI from '../../Assets/Music/Unknown Brain - Why Do I (feat. Bri Tolani) Trap NCS - Copyright Free Music.mp3';
 import editorialComputer from '../../Assets/editorial/editorial image.jpg';
 import editorialObjects from '../../Assets/editorial/editorial image 2.jpg';
 import editorialSky from '../../Assets/editorial/editorial image 3.jpg';
+import editorialKiss from '../../Assets/editorial/kiss.png';
+import editorialVeil from '../../Assets/editorial/veil.jpg';
 import contactIllustration from '../../Assets/illustrative/frieren blackhole.gif';
 import contactFrieren from '../../Assets/illustrative/frieren.png';
 import bentoMascot from '../../Assets/Mascots/Bento Grid Mascot.png';
@@ -36,6 +52,24 @@ const EDITORIAL_PHOTOS = [
   { src: editorialObjects, alt: 'Green accessories and sneakers in a warm display', caption: 'Objects & ideas' },
   { src: editorialSky, alt: 'Clouds glowing in the evening sky', caption: 'A wider view' },
 ];
+
+const AUDIO_TRACKS = [
+  { title: 'Why Do I', artist: 'Unknown Brain · Bri Tolani', src: unknownBrainWhyDoI },
+  { title: 'Oblivion', artist: 'TheFatRat · Lola Blanc', src: theFatRatOblivion },
+  { title: 'Monody', artist: 'TheFatRat · Laura Brehm', src: theFatRatMonody },
+  { title: 'Fly Away', artist: 'TheFatRat · Anjulie', src: theFatRatFlyAway },
+  { title: 'Heroes Tonight', artist: 'Janji · Johnning', src: janjiHeroesTonight },
+  { title: 'Make Me Move', artist: 'Culture Code · Karra', src: cultureCodeMakeMeMove },
+];
+
+const shuffleTracks = (tracks) => {
+  const shuffled = [...tracks];
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+  }
+  return shuffled;
+};
 
 const SKILL_LOGOS = assets.skillLogos;
 const SKILLS_WITHOUT_PROJECT_MARKER = new Set([
@@ -96,6 +130,8 @@ const SECTION_MASCOTS = {
       'SmartTrav helps plan a trip around Mactan.',
       'AquaHaven brings an aquarium shop online.',
       'PhotoFlex is a home for visual moodboards.',
+      'PawPaw is a cat-filled pixel RPG with puzzles and enemies.',
+      'DisneyClash pairs princess picks with maps in a Java fighter.',
       'Open a project to see what went into it.',
       'My GitHub holds more experiments and code.',
       'Small details make a project feel complete.',
@@ -325,7 +361,153 @@ export function ZoomExperience() {
         <ArrowDownRight size={15} />
         <span>Explore the layers</span>
       </div>
+      <SectionMascot key={activePanel.id} section={activePanel.id} />
+      <AudioPlayer section={activePanel.id} />
     </div>
+  );
+}
+
+function AudioPlayer({ section }) {
+  const audioRef = useRef(null);
+  const shouldPlayOnTrackChange = useRef(true);
+  const [playlist] = useState(() => shuffleTracks(AUDIO_TRACKS));
+  const [trackIndex, setTrackIndex] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [playbackError, setPlaybackError] = useState('');
+  const track = playlist[trackIndex];
+
+  const startPlayback = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    shouldPlayOnTrackChange.current = true;
+    setPlaybackError('');
+    audio.play()
+      .then(() => {
+        shouldPlayOnTrackChange.current = false;
+        setIsPlaying(true);
+      })
+      .catch((error) => {
+        shouldPlayOnTrackChange.current = false;
+        setIsPlaying(false);
+        setPlaybackError(
+          error?.name === 'NotAllowedError'
+            ? 'Autoplay was blocked. Press play to start.'
+            : 'This track could not be played.'
+        );
+      });
+  }, []);
+
+  useEffect(() => {
+    if (shouldPlayOnTrackChange.current) startPlayback();
+  }, [startPlayback, trackIndex]);
+
+  const changeTrack = (offset) => {
+    shouldPlayOnTrackChange.current = false;
+    audioRef.current?.pause();
+    setIsPlaying(false);
+    setCurrentTime(0);
+    setDuration(0);
+    setPlaybackError('');
+    setTrackIndex((index) => (index + offset + playlist.length) % playlist.length);
+  };
+
+  const togglePlayback = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (audio.paused) {
+      startPlayback();
+    } else {
+      shouldPlayOnTrackChange.current = false;
+      audio.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const seekTo = (event) => {
+    const nextTime = Number(event.currentTarget.value);
+    if (!Number.isFinite(nextTime) || !audioRef.current) return;
+    audioRef.current.currentTime = nextTime;
+    setCurrentTime(nextTime);
+  };
+
+  const handleLoadedMetadata = (event) => {
+    const nextDuration = event.currentTarget.duration;
+    setDuration(Number.isFinite(nextDuration) ? nextDuration : 0);
+  };
+
+  const formatTime = (time) => {
+    if (!Number.isFinite(time) || time < 0) return '0:00';
+    const minutes = Math.floor(time / 60);
+    const seconds = String(Math.floor(time % 60)).padStart(2, '0');
+    return `${minutes}:${seconds}`;
+  };
+
+  return (
+    <aside className={`audio-player audio-player--${section}`} aria-label="Shuffled portfolio audio player">
+      <audio
+        ref={audioRef}
+        src={track.src}
+        preload="metadata"
+        onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}
+        onLoadedMetadata={handleLoadedMetadata}
+        onPause={() => setIsPlaying(false)}
+        onEnded={() => {
+          setCurrentTime(0);
+          setDuration(0);
+          shouldPlayOnTrackChange.current = true;
+          setTrackIndex((index) => (index + 1) % playlist.length);
+        }}
+        onError={() => {
+          shouldPlayOnTrackChange.current = false;
+          setIsPlaying(false);
+          setPlaybackError('This track could not be loaded.');
+        }}
+      />
+      <div className="audio-player__heading">
+        <Music2 size={13} aria-hidden="true" />
+        <span>Soundtrack</span>
+        <Shuffle size={12} aria-hidden="true" />
+        <span className="audio-player__count">{String(trackIndex + 1).padStart(2, '0')} / {String(AUDIO_TRACKS.length).padStart(2, '0')}</span>
+      </div>
+      <div className="audio-player__track">
+        <span className="audio-player__title">{track.title}</span>
+        <span className="audio-player__artist">{track.artist}</span>
+      </div>
+      <input
+        className="audio-player__progress"
+        type="range"
+        min="0"
+        max={duration || 0}
+        step="0.1"
+        value={Math.min(currentTime, duration)}
+        aria-label={`Seek ${track.title}`}
+        disabled={!duration}
+        onChange={seekTo}
+      />
+      <div className="audio-player__controls">
+        <button type="button" aria-label="Previous track" title="Previous track" onClick={() => changeTrack(-1)}>
+          <SkipBack size={14} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          className="audio-player__play"
+          aria-label={isPlaying ? 'Pause audio' : 'Play audio'}
+          title={isPlaying ? 'Pause audio' : 'Play audio'}
+          onClick={togglePlayback}
+        >
+          {isPlaying ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}
+        </button>
+        <button type="button" aria-label="Next track" title="Next track" onClick={() => changeTrack(1)}>
+          <SkipForward size={14} aria-hidden="true" />
+        </button>
+        <span className="audio-player__time">{formatTime(currentTime)} / {formatTime(duration)}</span>
+      </div>
+      {playbackError && <p className="audio-player__error" role="status">{playbackError}</p>}
+    </aside>
   );
 }
 
@@ -459,7 +641,6 @@ function AboutPanel({ profile, activePhoto, photoIndex, setPhotoIndex, onContact
         <p>Web experiences <i>·</i> Cloud systems <i>·</i> Visual problem-solving</p>
         <span>Continue exploring</span>
       </div>
-      <SectionMascot section="about" />
     </div>
   );
 }
@@ -480,8 +661,13 @@ function SkillsPanel({ categories, competencies, projects }) {
     <div className="panel-inner skills-composition">
       <div className="skills-masthead">
         <div className="skills-masthead__title">
-          <p className="editorial-kicker">Field notes / Technical practice</p>
-          <h2 id="skills-title">The tools<br /><em>I work with.</em></h2>
+          <figure className="skills-veil">
+            <img src={editorialVeil} alt="" aria-hidden="true" />
+          </figure>
+          <div className="skills-masthead__copy">
+            <p className="editorial-kicker">Field notes / Technical practice</p>
+            <h2 id="skills-title">The tools<br /><em>I work with.</em></h2>
+          </div>
         </div>
         <div className="skills-masthead__aside">
           <div className="skills-intro-row">
@@ -534,6 +720,9 @@ function SkillsPanel({ categories, competencies, projects }) {
           </article>
         ))}
       </div>
+      <div className="skills-kiss" aria-hidden="true">
+        <img src={editorialKiss} alt="" draggable="false" />
+      </div>
       <div className="competency-strip">
         <div className="competency-strip__title">
           <span>Across disciplines</span>
@@ -551,7 +740,6 @@ function SkillsPanel({ categories, competencies, projects }) {
         <span>End of field notes</span>
         <span>Skills / 2026</span>
       </div>
-      <SectionMascot section="skills" />
     </div>
   );
 }
@@ -571,6 +759,9 @@ function PortfolioPanel({
   return (
     <>
       <div className="panel-inner portfolio-composition">
+        <div className="portfolio-clash-backdrop" aria-hidden="true">
+          <img src={assets.portfolio.clash} alt="" draggable="false" />
+        </div>
         <div className="portfolio-heading">
           <div>
             <p className="portfolio-kicker">Selected work / 2025—26</p>
@@ -591,6 +782,15 @@ function PortfolioPanel({
               >
                 {project.images?.[0] && (
                   <img src={project.images[0].src} alt={project.images[0].alt} loading="lazy" />
+                )}
+                {!project.images?.[0] && (
+                  <span
+                    className={`project-tile__placeholder project-tile__placeholder--${project.id}`}
+                    aria-hidden="true"
+                  >
+                    <span className="project-tile__placeholder-title">{project.title}</span>
+                    <span className="project-tile__placeholder-tech">{project.tech.join(' · ')}</span>
+                  </span>
                 )}
               </button>
               <div className="project-tile__body">
@@ -687,7 +887,6 @@ function PortfolioPanel({
             <span className="portfolio-support__action">View certificates</span>
           </button>
         </div>
-        <SectionMascot section="projects" />
       </div>
       {projects.map((project) => (
         <PortfolioDetailsDialog
@@ -926,6 +1125,12 @@ function ContactPanel({ profile, formStatus, onSubmit }) {
           <a href={profile.links.github.url} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
             <Github size={20} aria-hidden="true" />
           </a>
+          <a href={profile.links.facebook.url} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <Facebook size={20} aria-hidden="true" />
+          </a>
+          <a href={profile.links.instagram.url} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <Instagram size={20} aria-hidden="true" />
+          </a>
           <a href={`mailto:${profile.email}`} aria-label={`Email ${profile.email}`}>
             <Mail size={20} aria-hidden="true" />
           </a>
@@ -964,7 +1169,6 @@ function ContactPanel({ profile, formStatus, onSubmit }) {
       <footer className="contact-footer">
         <span>I usually reply within 1–2 business days.</span>
       </footer>
-      <SectionMascot section="contact" />
     </div>
   );
 }

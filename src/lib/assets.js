@@ -19,6 +19,9 @@ import cipherquest4 from '../assets/projects/cipherquest-4.png';
 import smarttrav1 from '../assets/projects/smarttrav-1.png';
 import aquahaven1 from '../assets/projects/aquahaven-1.jpg';
 import photoflex1 from '../assets/projects/photoflex-1.png';
+import pawpaw1 from '../assets/projects/PawPaw.png';
+import disneyClash1 from '../assets/projects/DisneyClash.png';
+import saitamaCarnageClash from '../../Assets/Bento Grid/Saitama vs. Carnage Kabuto Clash.png';
 
 import awsLogo from '../../Assets/company logos/aws logo.png';
 import canvaLogo from '../../Assets/company logos/canva logo.png';
@@ -161,6 +164,23 @@ export const assets = {
         caption: 'PhotoFlex Moodboard Preview',
       },
     ],
+    pawpaw: [
+      {
+        src: pawpaw1,
+        alt: 'PawPaw 2D pixel-art RPG project artwork',
+        caption: 'PawPaw RPG Preview',
+      },
+    ],
+    disneyclash: [
+      {
+        src: disneyClash1,
+        alt: 'DisneyClash 2D fighting game project artwork',
+        caption: 'DisneyClash Fighting Game Preview',
+      },
+    ],
+  },
+  portfolio: {
+    clash: saitamaCarnageClash,
   },
   logos: {
     aws: awsLogo,
