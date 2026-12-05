@@ -6,6 +6,11 @@
 [data-theme='dark'] {
   color-scheme: dark;
 
+  --app-bg: #191a17;
+  --app-ink: #f0eee3;
+  --app-muted: #b7b6aa;
+  --app-accent: #dce82a;
+
   /* 60% Dark Background */
   --bg: #101F22;
   --bg-elevated: #243A3D;
@@ -43,7 +48,12 @@
 }
 
 [data-theme='light'] {
-  color-scheme: dark;
+  color-scheme: light;
+
+  --app-bg: #eeece1;
+  --app-ink: #1d211c;
+  --app-muted: #666b5d;
+  --app-accent: #dce82a;
 
   /* 60% Ocean Teal Background */
   --bg: #002D37;

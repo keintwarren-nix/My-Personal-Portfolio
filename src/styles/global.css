@@ -10,6 +10,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--nav-height) + 16px);
   font-size: 16px;
+  height: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -20,33 +21,21 @@ html {
 
 body {
   position: relative;
+  height: 100%;
   margin: 0;
   font-family: var(--font-body);
-  background-color: var(--bg);
-  background-image: radial-gradient(
-    ellipse 85% 45% at 60% 0%,
-    rgba(254, 240, 221, 0.055),
-    transparent 70%
-  );
-  color: var(--secondary);
+  background-color: var(--app-bg);
+  color: var(--app-ink);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  overflow: hidden;
   transition: background-color var(--dur-med) var(--ease-out),
     color var(--dur-med) var(--ease-out);
 }
 
-/* Subtle print/paper grain texture inspired by editorial posters */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 900;
-  opacity: 0.03;
-  background-image: radial-gradient(var(--secondary) 0.6px, transparent 0.6px);
-  background-size: 4px 4px;
+#root {
+  height: 100%;
 }
 
 img {

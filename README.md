@@ -2,15 +2,15 @@
 
 ## i. Short Description
 
-Personal developer portfolio built for the **Mata Technologies "Skills Showcase Challenge – Web Development Intern."** It presents my background, interactive photo gallery, technical toolkit, featured projects with a GSAP-powered **Timed Card Opening** gallery, selected GitHub repositories, academic timeline, certifications, downloadable resume (`Poliquit_Resume.pdf`), and contact section.
+Personal developer portfolio built for the **Mata Technologies "Skills Showcase Challenge – Web Development Intern."** The experience uses four zoom-linked environments for my introduction, skills, projects, and contact details, alongside my portrait gallery, downloadable resume (`Poliquit_Resume.pdf`), education, certifications, and GitHub repositories.
 
 ---
 
 ## ii. Technologies Used
 
 - **Frontend:** React 18, Vite 6, JavaScript (JSX)
-- **Styling:** CSS Custom Properties (`tokens.css`, `global.css`) + modular component stylesheets (`#002D37` / `#FEF0DD` / `#F7A724` Light mode; `#101F22` / `#243A3D` / `#F7A724` Dark mode)
-- **Animation & Motion:** GSAP (`gsap` + `@gsap/react`), Promise-based `animate(target, duration, properties)` choreography, `IntersectionObserver`, and HTML5 Canvas particles
+- **Styling:** CSS Custom Properties (`tokens.css`, `global.css`) + modular component stylesheets with light and dark themes
+- **Animation & Motion:** Panel-specific CSS zoom transitions, responsive navigation, and reduced-motion support
 - **Icons & Fonts:** Lucide React, Google Fonts (`Playfair Display`, `Inter`, `JetBrains Mono`)
 - **APIs & Hosting:** GitHub REST API (session-cached), configured for **Vercel** (`vercel.json`)
 
@@ -65,7 +65,9 @@ npm run preview
 
 ## Features & Motion Notes
 
-- **Theme Switcher:** Persists Light (`#002D37` / `#FEF0DD` / `#F7A724`) and Dark (`#101F22` / `#243A3D` / `#F7A724`) modes in `localStorage`, respects `prefers-color-scheme`, and applies before first paint in `index.html`.
-- **Signature Timed Card Opening Gallery:** Coordinates GSAP `animate()` Promises and `Promise.all()` to compress neighboring cards, unmask previews, stagger details at 30ms intervals, update `#slide-numbers`, and support `Esc` + keyboard focus return.
+- **Four-level navigation:** Zoom in/out between About, Skills, Portfolio, and Contact, or jump directly with the level controls.
+- **Panel identities:** Neo-brutalist About, editorial Skills, bento-grid Portfolio, and an illustrated, game-interface-inspired Contact panel.
+- **Theme switcher:** Persists the selected theme in `localStorage`, respects `prefers-color-scheme`, and applies before first paint in `index.html`.
+- **Contact form:** Validates required details and opens a prefilled email in the visitor's configured mail app.
 - **Selected GitHub Repositories:** Fetches live metadata for `PAWPAW`, `Princess Clash`, `AquaHaven`, `CipherQuest`, `Smart Trav Plan`, and `PhotoFlex` with `sessionStorage` caching.
 - **Accessibility & Reduced Motion:** Semantic landmarks, `44px+` interactive hit targets, focus-trapped mobile drawer, and instant state fallback under `prefers-reduced-motion`.

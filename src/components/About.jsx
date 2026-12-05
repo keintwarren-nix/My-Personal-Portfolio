@@ -138,7 +138,7 @@ export function About() {
 
   return (
     <section id="about" ref={sectionRef} className="about section" aria-labelledby="about-heading">
-      {/* Scenic lighthouse sunset backdrop from Assets/about me background.png */}
+      {/* Scenic lighthouse sunset backdrop */}
       <div className="about-bg-layer" aria-hidden="true">
         <img
           src={assets.about.background}

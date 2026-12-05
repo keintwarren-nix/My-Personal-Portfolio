@@ -20,12 +20,49 @@ import smarttrav1 from '../assets/projects/smarttrav-1.png';
 import aquahaven1 from '../assets/projects/aquahaven-1.jpg';
 import photoflex1 from '../assets/projects/photoflex-1.png';
 
-import awsLogo from '../assets/logos/aws.png';
-import canvaLogo from '../assets/logos/canva.png';
-import githubLogo from '../assets/logos/github.png';
-import ibmLogo from '../assets/logos/ibm.png';
-import kaggleLogo from '../assets/logos/kaggle.png';
-import sololearnLogo from '../assets/logos/sololearn.jpg';
+import awsLogo from '../../Assets/company logos/aws logo.png';
+import canvaLogo from '../../Assets/company logos/canva logo.png';
+import githubLogo from '../../Assets/company logos/github logo.png';
+import ibmLogo from '../../Assets/company logos/ibm logo.png';
+import kaggleLogo from '../../Assets/company logos/kaggle logo.png';
+import sololearnLogo from '../../Assets/company logos/sololearn logo.jpg';
+import activeDirectoryLogo from '../../Assets/company logos/active directory.png';
+import bootstrapLogo from '../../Assets/company logos/bootstrap.png';
+import cLogo from '../../Assets/company logos/c.png';
+import cloudflareLogo from '../../Assets/company logos/cloudflare.png';
+import cssLogo from '../../Assets/company logos/CSS3_logo_and_wordmark.png';
+import djangoLogo from '../../Assets/company logos/django.png';
+import fastApiLogo from '../../Assets/company logos/fastapi.png';
+import firebaseLogo from '../../Assets/company logos/firebase.png';
+import figmaLogo from '../../Assets/company logos/figma.png';
+import htmlLogo from '../../Assets/company logos/HTML5_logo_and_wordmark.png';
+import intellijLogo from '../../Assets/company logos/intelliji.png';
+import javaLogo from '../../Assets/company logos/java.png';
+import javascriptLogo from '../../Assets/company logos/javascript.png';
+import jsxLogo from '../../Assets/company logos/jsx.png';
+import jwtLogo from '../../Assets/company logos/jtw.png';
+import kaliLogo from '../../Assets/company logos/kali.png';
+import kotlinLogo from '../../Assets/company logos/kotlin.jpg';
+import metasploitLogo from '../../Assets/company logos/metasploit.png';
+import mysqlLogo from '../../Assets/company logos/mysql.png';
+import neonLogo from '../../Assets/company logos/neon.png';
+import nodeLogo from '../../Assets/company logos/node.jpg';
+import postgresqlLogo from '../../Assets/company logos/postgrelsql.png';
+import postmanLogo from '../../Assets/company logos/postman.png';
+import pythonLogo from '../../Assets/company logos/python.png';
+import reactLogo from '../../Assets/company logos/react.png';
+import renderLogo from '../../Assets/company logos/render.png';
+import restApiLogo from '../../Assets/company logos/restapi.jpg';
+import serviceNowLogo from '../../Assets/company logos/servicenow.png';
+import springBootLogo from '../../Assets/company logos/springboot.png';
+import springSecurityLogo from '../../Assets/company logos/springsecurity.png';
+import sqlLogo from '../../Assets/company logos/sql.png';
+import supabaseLogo from '../../Assets/company logos/supabase.png';
+import tsxLogo from '../../Assets/company logos/tsx.png';
+import vercelLogo from '../../Assets/company logos/vercel.jpg';
+import viteLogo from '../../Assets/company logos/vite.png';
+import vscodeLogo from '../../Assets/company logos/vscode.png';
+import windowsLogo from '../../Assets/company logos/Windows.png';
 
 export const assets = {
   about: {
@@ -135,5 +172,50 @@ export const assets = {
     // TODO: Add CIT-U and Mata logos if needed later
     cit: null,
     mata: null,
+  },
+  skillLogos: {
+    C: cLogo,
+    Java: javaLogo,
+    Python: pythonLogo,
+    JavaScript: javascriptLogo,
+    Kotlin: kotlinLogo,
+    SQL: sqlLogo,
+    HTML: htmlLogo,
+    CSS: cssLogo,
+    JSX: jsxLogo,
+    TSX: tsxLogo,
+    'React.js': reactLogo,
+    'Node.js': nodeLogo,
+    Vite: viteLogo,
+    Bootstrap: bootstrapLogo,
+    'Java Spring Boot': springBootLogo,
+    'Spring Security': springSecurityLogo,
+    JWT: jwtLogo,
+    Django: djangoLogo,
+    FastAPI: fastApiLogo,
+    'RESTful APIs': restApiLogo,
+    PostgreSQL: postgresqlLogo,
+    MySQL: mysqlLogo,
+    Supabase: supabaseLogo,
+    'Neon Database': neonLogo,
+    Firebase: firebaseLogo,
+    AWS: awsLogo,
+    'AWS Lightsail': awsLogo,
+    'Amazon EC2': awsLogo,
+    'Cloudflare Workers': cloudflareLogo,
+    Render: renderLogo,
+    Vercel: vercelLogo,
+    'Active Directory': activeDirectoryLogo,
+    'Windows Server': windowsLogo,
+    'Linux (Kali)': kaliLogo,
+    Metasploit: metasploitLogo,
+    'Git/GitHub': githubLogo,
+    'VS Code': vscodeLogo,
+    'IntelliJ IDEA': intellijLogo,
+    Postman: postmanLogo,
+    Figma: figmaLogo,
+    Canva: canvaLogo,
+    ServiceNow: serviceNowLogo,
+    Kaggle: kaggleLogo,
   },
 };
