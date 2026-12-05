@@ -361,7 +361,7 @@ export function ZoomExperience() {
         <ArrowDownRight size={15} />
         <span>Explore the layers</span>
       </div>
-      <SectionMascot key={activePanel.id} section={activePanel.id} />
+      <SectionMascot key={activePanel.id} section={activePanel.id} placement="dock" />
       <AudioPlayer section={activePanel.id} />
     </div>
   );
@@ -511,14 +511,14 @@ function AudioPlayer({ section }) {
   );
 }
 
-function SectionMascot({ section }) {
+function SectionMascot({ section, placement = 'inline-mobile' }) {
   const mascot = SECTION_MASCOTS[section];
   const [dialogueOpen, setDialogueOpen] = useState(true);
   const [dialogueIndex, setDialogueIndex] = useState(0);
   const dialogueId = `mascot-dialogue-${section}`;
 
   return (
-    <aside className={`section-mascot section-mascot--${section}`} aria-label={`${mascot.label} mascot`}>
+    <aside className={`section-mascot section-mascot--${section} section-mascot--${placement}`} aria-label={`${mascot.label} mascot`}>
       <div id={dialogueId} className="section-mascot__dialogue" role="status" aria-live="polite" hidden={!dialogueOpen}>
         <span>{mascot.dialogues[dialogueIndex]}</span>
         <button
@@ -641,6 +641,7 @@ function AboutPanel({ profile, activePhoto, photoIndex, setPhotoIndex, onContact
         <p>Web experiences <i>·</i> Cloud systems <i>·</i> Visual problem-solving</p>
         <span>Continue exploring</span>
       </div>
+      <SectionMascot section="about" />
     </div>
   );
 }
@@ -740,6 +741,7 @@ function SkillsPanel({ categories, competencies, projects }) {
         <span>End of field notes</span>
         <span>Skills / 2026</span>
       </div>
+      <SectionMascot section="skills" />
     </div>
   );
 }
@@ -887,6 +889,7 @@ function PortfolioPanel({
             <span className="portfolio-support__action">View certificates</span>
           </button>
         </div>
+        <SectionMascot section="projects" />
       </div>
       {projects.map((project) => (
         <PortfolioDetailsDialog
@@ -1169,6 +1172,7 @@ function ContactPanel({ profile, formStatus, onSubmit }) {
       <footer className="contact-footer">
         <span>I usually reply within 1–2 business days.</span>
       </footer>
+      <SectionMascot section="contact" />
     </div>
   );
 }
